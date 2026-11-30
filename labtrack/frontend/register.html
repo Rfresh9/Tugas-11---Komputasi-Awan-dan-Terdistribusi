@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register - LabTrack</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="brand-header">
+        <span class="brand-logo">LT</span>
+        <span class="brand-title">LabTrack</span>
+      </div>
+      <div class="auth-subtitle">Pendaftaran Akun Baru</div>
+
+      <div id="auth-alert" class="alert"></div>
+
+      <form id="register-form">
+        <div class="form-group">
+          <label for="nama">Nama Lengkap</label>
+          <input id="nama" type="text" class="input" placeholder="Masukkan Nama Lengkap" required />
+        </div>
+        <div class="form-group">
+          <label for="nim">NIM / Email</label>
+          <input id="nim" type="text" class="input" placeholder="Masukkan NIM / Email" required />
+        </div>
+        <div class="form-group">
+          <label for="peran">Peran</label>
+          <select id="peran" class="select">
+            <option value="Mahasiswa">Mahasiswa</option>
+            <option value="Admin Lab">Admin Lab</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="password">Kata Sandi</label>
+          <input id="password" type="password" class="input" placeholder="Buat Kata Sandi" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Register</button>
+      </form>
+
+      <div class="auth-footer">
+        Sudah punya akun? <a href="login.html">Login</a>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

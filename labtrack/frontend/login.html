@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - LabTrack</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="brand-header">
+        <span class="brand-logo">LT</span>
+        <span class="brand-title">LabTrack</span>
+      </div>
+      <div class="auth-subtitle">Masuk ke Akun Anda</div>
+
+      <div id="auth-alert" class="alert"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="nim">NIM / Email</label>
+          <input id="nim" type="text" class="input" placeholder="Contoh: 1301220001" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Kata Sandi</label>
+          <input id="password" type="password" class="input" placeholder="Masukkan kata sandi" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+      </form>
+
+      <div class="auth-footer">
+        Belum punya akun? <a href="register.html">Register</a>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

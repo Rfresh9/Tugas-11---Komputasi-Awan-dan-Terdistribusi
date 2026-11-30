@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - LabTrack</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="index.html" class="nav-brand">
+        <span class="brand-logo">LT</span>
+        <span>LabTrack</span>
+      </a>
+      <div class="nav-links">
+        <button class="nav-link active" data-view="dashboard">Dashboard</button>
+        <button class="nav-link" data-view="equipments">Daftar Alat</button>
+        <button class="nav-link" data-view="users">Pengguna</button>
+        <button class="nav-link" data-view="loans">Pinjam</button>
+      </div>
+    </div>
+    <div class="nav-user">
+      <span id="current-user-label">-</span>
+      <button id="logout-btn" class="btn btn-secondary btn-sm">Keluar</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div id="dash-alert" class="alert"></div>
+
+    <!-- Summary Cards -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Total Jenis Alat</span>
+        <span id="stat-equipments" class="stat-value mono">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Sedang Dipinjam</span>
+        <span id="stat-loans" class="stat-value mono">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Total User</span>
+        <span id="stat-users" class="stat-value mono">0</span>
+      </div>
+    </section>
+
+    <!-- Main Dashboard Grid -->
+    <section id="main-grid" class="dashboard-grid">
+      <div class="left-stack">
+        <!-- Daftar Alat -->
+        <div id="card-equipments" class="card">
+          <div class="card-header">
+            <h2 class="card-title">Daftar Alat</h2>
+            <div class="toolbar">
+              <input id="search-equip" type="text" class="input search-input" placeholder="Cari alat / kategori..." />
+              <button id="btn-add-equip" class="btn btn-primary btn-sm">+ Tambah Alat</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Alat</th>
+                  <th>Nama Alat</th>
+                  <th>Kategori</th>
+                  <th>Stok</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="equipments-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Daftar Peminjam -->
+        <div id="card-loans" class="card">
+          <div class="card-header">
+            <h2 class="card-title">Daftar Peminjam</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Pinjam</th>
+                  <th>Peminjam</th>
+                  <th>Nama Alat</th>
+                  <th>Tanggal</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="loans-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Daftar Pengguna -->
+        <div id="card-users" class="card hidden">
+          <div class="card-header">
+            <h2 class="card-title">Daftar Pengguna</h2>
+            <button id="btn-add-user" class="btn btn-primary btn-sm">+ Tambah Pengguna</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID User</th>
+                  <th>Nama</th>
+                  <th>NIM / Email</th>
+                  <th>Peran</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Peminjaman Alat -->
+      <div id="card-loan-form" class="card">
+        <div class="card-header">
+          <h2 class="card-title">Form Peminjaman Alat</h2>
+        </div>
+        <form id="loan-form">
+          <div class="form-group">
+            <label for="loan-user">Peminjam</label>
+            <select id="loan-user" class="select" required></select>
+          </div>
+          <div class="form-group">
+            <label for="loan-item">Alat</label>
+            <select id="loan-item" class="select" required></select>
+          </div>
+          <div class="form-group">
+            <label for="loan-date">Tanggal Pinjam</label>
+            <input id="loan-date" type="date" class="input" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Ajukan Peminjaman</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Alat -->
+  <div id="equip-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="equip-modal-title" class="card-title">Tambah Alat</h3>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('equip-modal')">Tutup</button>
+      </div>
+      <form id="equip-form">
+        <input type="hidden" id="equip-id" />
+        <div class="form-group">
+          <label for="equip-nama">Nama Alat</label>
+          <input id="equip-nama" type="text" class="input" required />
+        </div>
+        <div class="form-group">
+          <label for="equip-kategori">Kategori</label>
+          <input id="equip-kategori" type="text" class="input" required />
+        </div>
+        <div class="form-group">
+          <label for="equip-stok">Stok</label>
+          <input id="equip-stok" type="number" min="0" class="input" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('equip-modal')">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Pengguna -->
+  <div id="user-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="user-modal-title" class="card-title">Tambah Pengguna</h3>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('user-modal')">Tutup</button>
+      </div>
+      <form id="user-form">
+        <input type="hidden" id="user-id" />
+        <div class="form-group">
+          <label for="user-nama">Nama Lengkap</label>
+          <input id="user-nama" type="text" class="input" required />
+        </div>
+        <div class="form-group">
+          <label for="user-nim">NIM / Email</label>
+          <input id="user-nim" type="text" class="input" required />
+        </div>
+        <div class="form-group">
+          <label for="user-peran">Peran</label>
+          <select id="user-peran" class="select">
+            <option value="Mahasiswa">Mahasiswa</option>
+            <option value="Admin Lab">Admin Lab</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('user-modal')">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
